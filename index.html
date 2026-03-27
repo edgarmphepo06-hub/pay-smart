@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>ShopSmart</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+                <li><a href="#products" class="nav-link" data-section="products">Products</a></li>
+                <li><a href="#sales" class="nav-link" data-section="sales">Sales</a></li>
+                <li><a href="#tailors" class="nav-link" data-section="tailors">Tailors</a></li>
+                <li><a href="#admin" class="nav-link" data-section="admin">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section active">
+        <div class="container">
+            <h2>Shop Management Dashboard</h2>
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-box"></i></div>
+                    <div class="card-content">
+                        <h3>Total Products</h3>
+                        <p id="total-products">0</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <div class="card-content">
+                        <h3>Registered Tailors</h3>
+                        <p id="total-tailors">0</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-id-card"></i></div>
+                    <div class="card-content">
+                        <h3>Active IDs</h3>
+                        <p id="active-ids">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section">
+        <div class="container">
+            <h2>Product Management</h2>
+            <div class="product-controls">
+                <button class="btn btn-primary" id="add-product-btn">Add Product</button>
+                <div class="search-box">
+                    <input type="text" id="product-search" placeholder="Search products...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            <div class="product-grid" id="product-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sales Section -->
+    <section id="sales" class="section">
+        <div class="container">
+            <h2>Point of Sale (POS)</h2>
+            <div class="sales-container">
+                <div class="sales-left">
+                    <div class="sales-controls">
+                        <div class="search-box">
+                            <input type="text" id="sales-search" placeholder="Search products...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="tailor-selector">
+                            <label for="sales-tailor">Serving Tailor:</label>
+                            <select id="sales-tailor">
+                                <option value="">Select Tailor</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="product-list" id="sales-product-grid">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </div>
+                <div class="sales-right">
+                    <div class="cart-header">
+                        <h3>Shopping Cart</h3>
+                        <button class="btn btn-danger" id="clear-cart-btn">Clear Cart</button>
+                    </div>
+                    <div class="cart-items" id="cart-items">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="cart-subtotal">MWK 0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (16%):</span>
+                            <span id="cart-tax">MWK 0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Discount:</span>
+                            <span id="cart-discount">MWK 0.00</span>
+                        </div>
+                        <div class="summary-row total-row">
+                            <span>Total:</span>
+                            <span id="cart-total">MWK 0.00</span>
+                        </div>
+                    </div>
+                    <div class="checkout-controls">
+                        <div class="discount-controls">
+                            <label for="discount-input">Discount (%):</label>
+                            <input type="number" id="discount-input" min="0" max="100" value="0">
+                            <button class="btn btn-secondary" id="apply-discount-btn">Apply</button>
+                        </div>
+                        <div class="payment-controls">
+                            <label for="payment-input">Payment (MWK):</label>
+                            <input type="number" id="payment-input" min="0" step="0.01">
+                            <span id="change-display" class="change-display">Change: MWK 0.00</span>
+                        </div>
+                        <div class="checkout-actions">
+                            <button class="btn btn-warning" id="calculate-change-btn">Calculate Change</button>
+                            <button class="btn btn-success" id="checkout-btn">Complete Sale</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tailors Section -->
+    <section id="tailors" class="section">
+        <div class="container">
+            <h2>Tailor Registration & ID Management</h2>
+            <div class="tailor-controls">
+                <button class="btn btn-primary" id="register-tailor-btn">Register New Tailor</button>
+                <div class="search-box">
+                    <input type="text" id="tailor-search" placeholder="Search tailors...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            <div class="tailor-grid" id="tailor-grid">
+                <!-- Tailors will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Section -->
+    <section id="admin" class="section">
+        <div class="container">
+            <h2>Admin Panel</h2>
+            <div class="admin-controls">
+                <button class="btn btn-danger" id="clear-data-btn">Clear All Data</button>
+                <button class="btn btn-secondary" id="export-data-btn">Export Data</button>
+            </div>
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h3>System Statistics</h3>
+                    <p>Products: <span id="admin-products">0</span></p>
+                    <p>Tailors: <span id="admin-tailors">0</span></p>
+                    <p>Storage Used: <span id="storage-used">0 KB</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <!-- Add Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Add New Product</h3>
+            <form id="product-form">
+                <div class="form-group">
+                    <label for="product-name">Product Name</label>
+                    <input type="text" id="product-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-quantity">Quantity</label>
+                    <input type="number" id="product-quantity" name="quantity" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-price">Price (MWK)</label>
+                    <input type="number" id="product-price" name="price" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-category">Category</label>
+                    <input type="text" id="product-category" name="category" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-product">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div id="edit-product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Edit Product</h3>
+            <form id="edit-product-form">
+                <input type="hidden" id="edit-product-id">
+                <div class="form-group">
+                    <label for="edit-product-name">Product Name</label>
+                    <input type="text" id="edit-product-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-product-quantity">Quantity</label>
+                    <input type="number" id="edit-product-quantity" name="quantity" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-product-price">Price (MWK)</label>
+                    <input type="number" id="edit-product-price" name="price" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-product-category">Category</label>
+                    <input type="text" id="edit-product-category" name="category" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-edit-product">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Tailor Modal -->
+    <div id="tailor-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Register New Tailor</h3>
+            <form id="tailor-form">
+                <div class="form-group">
+                    <label for="tailor-name">Full Name</label>
+                    <input type="text" id="tailor-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="gender" value="Male" required> Male</label>
+                        <label><input type="radio" name="gender" value="Female" required> Female</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="tailor-contact">Contact Number</label>
+                    <input type="tel" id="tailor-contact" name="contact" required>
+                </div>
+                <div class="form-group">
+                    <label for="tailor-photo">Photo</label>
+                    <input type="file" id="tailor-photo" name="photo" accept="image/*" required>
+                    <div id="photo-preview" class="photo-preview"></div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-tailor">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Register Tailor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ID Card Modal -->
+    <div id="id-card-modal" class="modal">
+        <div class="modal-content id-card-content">
+            <span class="close">&times;</span>
+            <div id="id-card-display" class="id-card">
+                <!-- ID Card will be generated here -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="print-id-btn">Print ID</button>
+                <button class="btn btn-primary" id="download-id-btn">Download ID</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
